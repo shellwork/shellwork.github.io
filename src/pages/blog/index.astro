@@ -3,6 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPosts } from '../../lib/content';
 import { url } from '../../lib/utils';
+import { site } from '../../site.config';
+
+// With the blog hidden (site.blog = false) this page just sends visitors home.
+if (!site.blog) return Astro.redirect(url('/'));
 
 const posts = await getPosts();
 const [latest, ...rest] = posts;

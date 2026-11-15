@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { site } from '../site.config';
 import { partialDateKey } from './utils';
 
 export async function getPublications() {
@@ -20,6 +21,8 @@ export async function getProjects() {
 }
 
 export async function getPosts() {
+  // The blog is hidden: skip the (empty) collection so the build log stays quiet.
+  if (!site.blog) return [];
   // Drafts show up in `npm run dev` but are left out of the production build.
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());

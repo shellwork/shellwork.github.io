@@ -38,7 +38,7 @@ const themeVars = `:root{--accent:${accent.light};}:root[data-theme='dark']{--ac
     {ogImage && <meta property="og:image" content={ogImage} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="icon" href={url('/favicon.ico')} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href={url('/rss.xml')} />
+    {site.blog && <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href={url('/rss.xml')} />}
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />

@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkBreaks from 'remark-breaks';
+import { site as profile } from './src/site.config.ts';
 
 // Posts migrated from the old Hexo blog were written with single line breaks
 // rendered as <br>, so keep that behavior for blog posts only.
@@ -27,15 +28,16 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // Leave the blog out of the sitemap while it is hidden (site.blog = false).
+  integrations: [sitemap({ filter: (page) => profile.blog || !page.includes('/blog/') })],
   // Old Hexo post URLs (/:year/:month/:day/:title/) point to the new posts.
-  redirects: {
+  redirects: profile.blog ? {
     '/2024/02/07/Bioinformatics': '/blog/bioinformatics',
     '/2024/02/07/Chip-seq': '/blog/chip-seq',
     '/2024/02/07/Immunology': '/blog/immunology',
     '/2024/02/07/Pharmacology': '/blog/pharmacology',
     '/2024/02/07/r2s_notes': '/blog/r2s-istoreos',
-  },
+  } : {},
   markdown: {
     // $inline$ and $$block$$ math, rendered with KaTeX at build time.
     remarkPlugins: [remarkMath, postLineBreaks],

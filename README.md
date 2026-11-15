@@ -57,6 +57,8 @@ npm run build      # 生成 dist/
 
 ### 博客（posts/）
 
+博客目前是隐藏的：`src/site.config.ts` 里 `blog: false` 时，导航栏没有 Blog，首页不显示最近文章，也不生成文章页和 RSS 链接，`/blog/` 会跳回首页。文章仍然保存在 `src/content/posts/`，改成 `blog: true` 就恢复。
+
 一篇文章可以是单个文件 `posts/my-post.md`，也可以是文件夹 `posts/my-post/index.md`，图片放在同一个文件夹里用相对路径引用。两种写法的网址都是 `/blog/my-post/`。
 
 ```yaml

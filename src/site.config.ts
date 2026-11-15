@@ -42,6 +42,10 @@ export const site = {
     twitter: '',
   },
 
+  // Set to false to hide the blog: no Blog link, no post pages, no recent posts on
+  // the home page and no RSS link. Posts stay in src/content/posts/ for later.
+  blog: false,
+
   // How many items the home page shows in each section.
   home: {
     news: 5,

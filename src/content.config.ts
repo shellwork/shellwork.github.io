@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { site } from './site.config';
 
 // Accepts "2024", "2024-05" or "2024-05-12" and keeps it as a string.
 const partialDate = z
@@ -70,7 +71,9 @@ const projects = defineCollection({
 });
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  // While the blog is hidden (site.blog = false) no post is loaded, so neither the
+  // posts nor their images end up in the build.
+  loader: glob({ pattern: site.blog ? '**/*.md' : '!**/*', base: './src/content/posts' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),

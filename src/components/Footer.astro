@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
   <div class="container wide inner">
     <span>© {year} {site.name}</span>
     <span class="links">
-      <a href={url('/rss.xml')}>RSS</a>
+      {site.blog && <a href={url('/rss.xml')}>RSS</a>}
       {site.links.github && <a href={site.links.github} target="_blank" rel="noopener">GitHub</a>}
       <span class="faint">Built with Astro</span>
     </span>
