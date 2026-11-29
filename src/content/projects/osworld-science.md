@@ -4,7 +4,7 @@ summary: A benchmark that tests whether AI agents can operate real scientific so
 start: 2026-07
 end: 2026-09
 role: Remote Research Assistant (co-author)
-lab: Northeastern University · Dr. Tianyu Liu & Prof. Wengong Jin
+lab: Tsinghua University · Dr. Tianyu Liu
 tags: [Computer-Use Agents, Benchmark, Cheminformatics]
 featured: true
 order: 2

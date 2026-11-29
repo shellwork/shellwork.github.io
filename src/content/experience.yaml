@@ -35,11 +35,11 @@
 
 - id: neu-osworld
   kind: research
-  org: Northeastern University (remote)
+  org: Tsinghua University (remote)
   role: Research Assistant, OSWorld-Science
   start: 2026-07
   end: 2026-09
-  advisor: Dr. Tianyu Liu (Alibaba US) and Prof. Wengong Jin
+  advisor: Dr. Tianyu Liu
   details:
     - "Built the chemistry task set (43 tasks, the benchmark's largest domain) with automatic RDKit graders, and evaluated frontier computer-use agents."
 
